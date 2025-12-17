@@ -702,8 +702,15 @@ UCTNode* UCTNode::uct_select_child(const GameState & currstate,
     return best->get();
 }
 
+#ifndef __APPLE__
 class NodeComp : public std::binary_function<UCTNodePointer&,
                                              UCTNodePointer&, bool> {
+#else 
+class NodeComp {
+    using result_type = bool;
+    using first_argument_type = UCTNodePointer;
+    using second_argument_type = UCTNodePointer;
+#endif
 public:
     NodeComp(int color, float lcb_min_visits) : m_color(color),
         m_lcb_min_visits(lcb_min_visits){};
@@ -754,8 +761,15 @@ void UCTNode::sort_children(int color, float lcb_min_visits) {
     std::stable_sort(rbegin(m_children), rend(m_children), NodeComp(color, lcb_min_visits));
 }
 
+#ifndef __APPLE__
 class NodeCompByPolicy : public std::binary_function<UCTNodePointer&,
                                              UCTNodePointer&, bool> {
+#else 
+class NodeCompByPolicy {
+    using result_type = bool;
+    using first_argument_type = UCTNodePointer;
+    using second_argument_type = UCTNodePointer;
+#endif 
 public:
     bool operator()(const UCTNodePointer& a,
                     const UCTNodePointer& b) {
